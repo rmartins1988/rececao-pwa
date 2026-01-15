@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Receção (QR Faturas)</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="title">Receção de Materiais</div>
+    <div class="subtitle">Entrada por QR da Fatura</div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="loginCard">
+      <h2>Login</h2>
+      <label>Utilizador</label>
+      <input id="username" value="admin" autocomplete="username" />
+      <label>Password</label>
+      <input id="password" type="password" value="admin123" autocomplete="current-password" />
+      <button id="loginBtn">Entrar</button>
+      <div class="hint">Dica: demo = admin / admin123</div>
+      <div class="error" id="loginErr"></div>
+    </section>
+
+    <section class="card hidden" id="appCard">
+      <div class="row">
+        <h2>Nova entrada</h2>
+        <button class="secondary" id="logoutBtn">Sair</button>
+      </div>
+
+      <button id="scanBtn" class="big">📷 Ler QR da fatura</button>
+      <div id="scanner" class="scanner hidden"></div>
+
+      <div class="divider"></div>
+
+      <h3>Pré-visualização</h3>
+      <pre id="preview" class="pre">—</pre>
+      <button id="createBtn" class="hidden">Criar entrada</button>
+      <div class="error" id="createErr"></div>
+
+      <div class="divider"></div>
+
+      <h3>Últimas entradas</h3>
+      <div id="receipts" class="list">—</div>
+    </section>
+  </main>
+
+  <!-- Biblioteca QR robusta (Android+iPhone). URL apenas dentro de código. -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.10/html5-qrcode.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
